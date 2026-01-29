@@ -89,8 +89,8 @@ WSGI_APPLICATION = 'config.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql_psycopg2',
-        'NAME': "univercity_db",
-        'USER': "univercity_admin",
+        'NAME': "univer_db",
+        'USER': "univer_admin",
         'PASSWORD': 'root',
         'HOST': '127.0.0.1',
         'PORT': '5432',

@@ -51,7 +51,17 @@ def faculty_create(request):
     form = FacultyForm(request.POST or None, instance=model)
     if request.POST and form.is_valid():
         form.save()
+
+        actions = request.session.get('actions', [])
+        actions += [f"You created faculty: {request.POST.get('name')}"]
+        request.session["actions"] = actions
+
+        faculty_count = request.session.get('faculty_count', 0)
+        faculty_count += 1
+        request.session["faculty_count"] = faculty_count
+
         return redirect('faculty_list')
+
     ctx = {
         "model":model,
         "form":form
@@ -64,7 +74,12 @@ def faculty_edit(request,pk):
     form = FacultyForm(request.POST or None, instance=model)
     if request.POST and form.is_valid():
         form.save()
+
+        actions = request.session.get('actions',[])
+        actions += [f"You edited faculty: {request.POST.get('name')}"]
+        request.session["actions"] = actions
         return redirect('faculty_list')
+
     ctx = {
         "model":model,
         "form":form
@@ -309,6 +324,7 @@ def student_list(request):
     ctx={
         "students":students
     }
+
     return render(request,'student/list.html',ctx)
 
 @login_required_decorator
